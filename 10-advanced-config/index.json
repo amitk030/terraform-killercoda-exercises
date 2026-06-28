@@ -1,0 +1,38 @@
+{
+  "title": "Advanced Configuration: Conditions, Sensitive Data, and Logging",
+  "description": "Use custom validation conditions and check blocks, handle sensitive variables, and enable verbose logging for debugging Terraform.",
+  "details": {
+    "intro": {
+      "text": "start.md"
+    },
+    "steps": [
+      {
+        "title": "Preconditions and Postconditions",
+        "background": "step1/background.sh",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Check Blocks",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Sensitive Variables and Outputs",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      },
+      {
+        "title": "Verbose Logging with TF_LOG",
+        "text": "step4/text.md",
+        "verify": "step4/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}

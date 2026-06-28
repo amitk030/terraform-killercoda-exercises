@@ -1,0 +1,38 @@
+{
+  "title": "State Operations: Import, Drift, and Refactoring",
+  "description": "Import existing infrastructure into Terraform state, detect and handle resource drift, and refactor state using moved and removed blocks.",
+  "details": {
+    "intro": {
+      "text": "start.md"
+    },
+    "steps": [
+      {
+        "title": "Import Existing Infrastructure",
+        "background": "step1/background.sh",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Detect and Remediate Resource Drift",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Refactor with the moved Block",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      },
+      {
+        "title": "Remove Resources from State with the removed Block",
+        "text": "step4/text.md",
+        "verify": "step4/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Functions and Expressions",
+  "description": "Use Terraform's built-in functions for strings, collections, and file templates, and write dynamic expressions with count, for_each, and conditionals.",
+  "details": {
+    "intro": {
+      "text": "start.md"
+    },
+    "steps": [
+      {
+        "title": "String Functions",
+        "background": "step1/background.sh",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Collection Functions and for Expressions",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "templatefile and Conditional Expressions",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}
