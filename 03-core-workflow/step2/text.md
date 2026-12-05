@@ -6,10 +6,13 @@ Practice using `terraform validate` by first introducing a syntax error, then fi
 
 ### Step 2a: Introduce an error
 
-Add a broken resource block to `main.tf`:
+Back up the file, then append a broken resource block:
 
 ```bash
 cd /root/tf-workflow
+
+# Back up the good config first
+cp main.tf main.tf.bak
 
 cat >> main.tf << 'EOF'
 
@@ -28,16 +31,16 @@ terraform validate
 
 You should see an error like:
 ```
-Error: Argument or block definition required
+Error: Unclosed configuration block
 ```
 
 ### Step 2b: Fix the error and validate again
 
-Remove the broken block:
+Restore from backup:
 
 ```bash
-# Remove the last 6 lines we just added
-head -n -6 main.tf > /tmp/main_fixed.tf && mv /tmp/main_fixed.tf main.tf
+# Restore the original valid config
+cp main.tf.bak main.tf
 
 # Validate the fixed config
 terraform validate
@@ -57,6 +60,9 @@ A valid configuration returns:
 ```bash
 cd /root/tf-workflow
 
+# Back up first
+cp main.tf main.tf.bak
+
 # Introduce the error
 cat >> main.tf << 'EOF'
 
@@ -68,8 +74,8 @@ EOF
 # See the error
 terraform validate
 
-# Fix it
-head -n -5 main.tf > /tmp/main_fixed.tf && mv /tmp/main_fixed.tf main.tf
+# Restore from backup
+cp main.tf.bak main.tf
 
 # Confirm it's valid
 terraform validate
