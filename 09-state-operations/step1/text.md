@@ -2,107 +2,112 @@
 
 ## Scenario
 
-A file `/tmp/pre-existing.txt` was created manually — outside of Terraform. You need to bring it under Terraform management without recreating it.
+A `random_string` resource was created outside of Terraform (or its state was lost). You need to bring it back under Terraform management using `terraform import`.
 
-```bash
-# Verify the file exists (created in background)
-cat /tmp/pre-existing.txt
-```
+> **Note:** Not all resources support import — it depends on the provider implementation. `hashicorp/random` and most major cloud providers support it. `hashicorp/local` does **not**.
 
-## Task: Import using the legacy command
+## Task
 
 ```bash
 mkdir -p /root/tf-import && cd /root/tf-import
 ```
 
-**Step 1:** Write the Terraform configuration to describe the existing resource:
+**Step 1:** Write the configuration and apply it to create the resource:
 
 ```bash
 cat > main.tf << 'EOF'
 terraform {
   required_providers {
-    local = { source = "hashicorp/local", version = "~> 2.0" }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.5"
+    }
   }
 }
 
-resource "local_file" "pre_existing" {
-  filename = "/tmp/pre-existing.txt"
-  content  = "This file was created manually, not by Terraform."
+resource "random_string" "app_id" {
+  length  = 8
+  special = false
+  upper   = false
+}
+
+output "app_id" {
+  value = random_string.app_id.result
 }
 EOF
 
 terraform init
+terraform apply -auto-approve
+
+# Capture the generated value
+APP_ID=$(terraform output -raw app_id)
+echo "Generated ID: $APP_ID"
 ```
 
-**Step 2:** Import the existing file into state:
+**Step 2:** Simulate "resource exists but is not in state" by removing it from state:
 
 ```bash
-# Format: terraform import <resource_address> <resource_id>
-# For local_file, the resource ID is the filename
-terraform import local_file.pre_existing /tmp/pre-existing.txt
-
-# Verify it's now in state
-terraform state list
-terraform state show local_file.pre_existing
+terraform state rm random_string.app_id
+terraform state list   # empty — Terraform no longer tracks it
 ```
 
-**Step 3:** Plan to verify Terraform sees no changes needed:
+**Step 3:** Import the existing resource back into state:
+
+```bash
+# For random_string, the import ID is the result value itself
+terraform import random_string.app_id "$APP_ID"
+
+terraform state list
+terraform state show random_string.app_id
+```
+
+**Step 4:** Verify no changes are needed:
 
 ```bash
 terraform plan
-# Should show: "No changes. Your infrastructure matches the configuration."
+# Should show: No changes. Your infrastructure matches the configuration.
 ```
 
-## Task: Modern import block (Terraform 1.5+)
+### Key import facts
 
-```bash
-mkdir -p /root/tf-import-v2 && cd /root/tf-import-v2
-
-cat > main.tf << 'EOF'
-terraform {
-  required_providers {
-    local = { source = "hashicorp/local", version = "~> 2.0" }
-  }
-}
-
-import {
-  to = local_file.imported
-  id = "/tmp/pre-existing.txt"
-}
-
-resource "local_file" "imported" {
-  filename = "/tmp/pre-existing.txt"
-  content  = "This file was created manually, not by Terraform."
-}
-EOF
-
-terraform init
-terraform plan   # shows the import action
-terraform apply -auto-approve
-terraform state list
-```
+- `terraform import <address> <id>` — adds a resource to state without creating it
+- The import **ID format** is provider-specific (file path, resource name, UUID, etc.)
+- After import, always run `terraform plan` to confirm the config matches reality
+- If the config doesn't match the imported attributes, Terraform will show a diff
 
 <details><summary>Solution</summary>
 <p>
 
 ```bash
-# Method 1: Legacy import
 mkdir -p /root/tf-import && cd /root/tf-import
 
 cat > main.tf << 'EOF'
 terraform {
   required_providers {
-    local = { source = "hashicorp/local", version = "~> 2.0" }
+    random = { source = "hashicorp/random", version = "~> 3.5" }
   }
 }
-resource "local_file" "pre_existing" {
-  filename = "/tmp/pre-existing.txt"
-  content  = "This file was created manually, not by Terraform."
+resource "random_string" "app_id" {
+  length  = 8
+  special = false
+  upper   = false
+}
+output "app_id" {
+  value = random_string.app_id.result
 }
 EOF
 
 terraform init
-terraform import local_file.pre_existing /tmp/pre-existing.txt
+terraform apply -auto-approve
+
+APP_ID=$(terraform output -raw app_id)
+echo "Generated ID: $APP_ID"
+
+# Simulate losing state
+terraform state rm random_string.app_id
+
+# Import back
+terraform import random_string.app_id "$APP_ID"
 terraform state list
 terraform plan
 ```

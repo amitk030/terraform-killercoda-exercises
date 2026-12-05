@@ -8,16 +8,16 @@ When resources were created outside of Terraform (manually, by another tool, or 
 terraform import <resource_address> <resource_id>
 ```
 
-**Important:** `import` only adds the resource to state — you must also write the matching `resource` block in your configuration.
+**Important:** `import` only adds the resource to state — you must also write the matching `resource` block in your configuration. Not all resources support import — it depends on the provider.
 
 ### Terraform 1.5+ Import Block
 
-A newer declarative approach uses a `import` block in configuration:
+A newer declarative approach uses an `import` block in configuration:
 
 ```hcl
 import {
-  to = local_file.example
-  id = "/path/to/file"
+  to = random_string.app_id
+  id = "abc12345"
 }
 ```
 

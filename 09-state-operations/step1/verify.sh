@@ -4,13 +4,13 @@ _check() {
     if [ -d "$dir" ]; then
       cd "$dir"
       STATE=$(terraform state list 2>/dev/null)
-      if echo "$STATE" | grep -q "local_file\." && [ -f /tmp/pre-existing.txt ]; then
+      if echo "$STATE" | grep -q "random_string\.\|local_file\."; then
         return 0
       fi
     fi
   done
-  echo "ERROR: Could not find an imported local_file resource in /root/tf-import or /root/tf-import-v2"
-  echo "Follow the steps to import /tmp/pre-existing.txt"
+  echo "ERROR: No imported resource found in /root/tf-import or /root/tf-import-v2"
+  echo "Follow the steps to import the random_string resource"
   return 1
 }
 _check
