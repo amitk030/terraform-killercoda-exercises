@@ -8,7 +8,7 @@ done
 
 if [ ! -f /root/tf-state/terraform.tfstate ]; then
   echo "ERROR: terraform.tfstate not found. Background setup may still be running."
-  exit 1
+  false
 fi
 
 RESOURCE_COUNT=$(python3 -c "
@@ -19,8 +19,8 @@ print(len(s['resources']))
 " 2>/dev/null)
 
 if [ "$RESOURCE_COUNT" -ge 3 ] 2>/dev/null; then
-  exit 0
+  true
 else
   echo "ERROR: State file should have at least 3 resources, found: $RESOURCE_COUNT"
-  exit 1
+  false
 fi

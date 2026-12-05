@@ -4,8 +4,8 @@
 cd /root/tf-basics
 terraform validate -json 2>/dev/null | grep -q '"valid":true'
 if [ $? -eq 0 ]; then
-  exit 0
+  true
 else
   echo "ERROR: Terraform configuration is not valid. Check main.tf and run terraform init."
-  exit 1
+  false
 fi

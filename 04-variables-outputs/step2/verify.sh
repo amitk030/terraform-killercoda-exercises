@@ -7,10 +7,10 @@ STATE=$(terraform state list 2>/dev/null)
 ENV_COUNT=$(echo "$STATE" | grep -c "local_file.env_config")
 
 if [ "$ENV_COUNT" -ge 2 ] && [ -f /tmp/settings.txt ]; then
-  exit 0
+  true
 else
   echo "ERROR: Expected multiple local_file.env_config resources and /tmp/settings.txt"
   echo "Current state:"
   echo "$STATE"
-  exit 1
+  false
 fi
