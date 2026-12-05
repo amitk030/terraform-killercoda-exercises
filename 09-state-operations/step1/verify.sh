@@ -1,15 +1,16 @@
 #!/bin/bash
-# Check either the legacy import or modern import block approach
-for dir in /root/tf-import /root/tf-import-v2; do
-  if [ -d "$dir" ]; then
-    cd "$dir"
-    STATE=$(terraform state list 2>/dev/null)
-    if echo "$STATE" | grep -q "local_file\." && [ -f /tmp/pre-existing.txt ]; then
-      true
+_check() {
+  for dir in /root/tf-import /root/tf-import-v2; do
+    if [ -d "$dir" ]; then
+      cd "$dir"
+      STATE=$(terraform state list 2>/dev/null)
+      if echo "$STATE" | grep -q "local_file\." && [ -f /tmp/pre-existing.txt ]; then
+        return 0
+      fi
     fi
-  fi
-done
-
-echo "ERROR: Could not find an imported local_file resource in /root/tf-import or /root/tf-import-v2"
-echo "Follow the steps to import /tmp/pre-existing.txt"
-false
+  done
+  echo "ERROR: Could not find an imported local_file resource in /root/tf-import or /root/tf-import-v2"
+  echo "Follow the steps to import /tmp/pre-existing.txt"
+  return 1
+}
+_check
