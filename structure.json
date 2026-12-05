@@ -1,0 +1,16 @@
+{
+  "title": "Terraform Associate 004 — Hands-On Exercises",
+  "description": "Hands-on Killercoda exercises for the HashiCorp Certified: Terraform Associate (004) exam. No cloud credentials required — all exercises use credential-free providers.",
+  "items": [
+    { "path": "01-iac-and-basics", "title": "IaC Concepts and Terraform Basics" },
+    { "path": "02-providers", "title": "Terraform Providers" },
+    { "path": "03-core-workflow", "title": "Core Terraform Workflow" },
+    { "path": "04-variables-outputs", "title": "Variables and Outputs" },
+    { "path": "05-resources-data-sources", "title": "Resources and Data Sources" },
+    { "path": "06-functions-expressions", "title": "Functions and Expressions" },
+    { "path": "07-state-management", "title": "Terraform State Management" },
+    { "path": "08-modules", "title": "Terraform Modules" },
+    { "path": "09-state-operations", "title": "State Operations: Import, Drift, and Refactoring" },
+    { "path": "10-advanced-config", "title": "Advanced Configuration: Conditions, Sensitive Data, and Logging" }
+  ]
+}
