@@ -1,6 +1,6 @@
 {
   "title": "IaC Concepts and Terraform Basics",
-  "description": "Learn IaC principles and write your first Terraform config using the local provider. No cloud credentials needed.",
+  "description": "IaC principles and first Terraform config.",
   "details": {
     "intro": {
       "text": "start.md"

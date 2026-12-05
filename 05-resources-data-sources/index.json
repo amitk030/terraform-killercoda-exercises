@@ -1,6 +1,6 @@
 {
   "title": "Resources and Data Sources",
-  "description": "Work with resource blocks, data sources, cross-resource references, and implicit and explicit dependencies.",
+  "description": "Resources, data sources, and dependencies.",
   "details": {
     "intro": {
       "text": "start.md"

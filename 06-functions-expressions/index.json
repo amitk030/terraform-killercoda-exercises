@@ -1,6 +1,6 @@
 {
   "title": "Functions and Expressions",
-  "description": "Apply built-in functions and write dynamic expressions using count, for_each, and conditionals.",
+  "description": "Built-in functions, count, for_each, and conditionals.",
   "details": {
     "intro": {
       "text": "start.md"

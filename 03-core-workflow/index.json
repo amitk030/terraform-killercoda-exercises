@@ -1,6 +1,6 @@
 {
   "title": "Core Terraform Workflow",
-  "description": "Master the Terraform CLI: init, validate, plan, apply, fmt, and destroy.",
+  "description": "Init, validate, plan, apply, fmt, and destroy.",
   "details": {
     "intro": {
       "text": "start.md"

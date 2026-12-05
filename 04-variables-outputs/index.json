@@ -1,6 +1,6 @@
 {
   "title": "Variables and Outputs",
-  "description": "Define input variables and output values to parameterize and expose Terraform configuration results.",
+  "description": "Input variables and output values in Terraform.",
   "details": {
     "intro": {
       "text": "start.md"

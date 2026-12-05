@@ -1,6 +1,6 @@
 {
   "title": "State Operations: Import, Drift, and Refactoring",
-  "description": "Import existing resources into Terraform state, handle drift, and refactor with moved and removed blocks.",
+  "description": "Import resources, handle drift, and refactor state.",
   "details": {
     "intro": {
       "text": "start.md"

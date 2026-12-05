@@ -1,6 +1,6 @@
 {
   "title": "Terraform Modules",
-  "description": "Build reusable local modules, pass variables across module boundaries, and apply modules with for_each.",
+  "description": "Create and use reusable Terraform modules.",
   "details": {
     "intro": {
       "text": "start.md"
