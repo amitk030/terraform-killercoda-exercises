@@ -104,18 +104,32 @@ terraform {
   }
 }
 
-variable "db_password" { type = string; sensitive = true; default = "SuperSecret123!" }
-variable "db_username" { type = string; default = "admin" }
-variable "api_key"     { type = string; sensitive = true; default = "sk-abc123" }
+variable "db_password" {
+  type      = string
+  sensitive = true
+  default   = "SuperSecret123!"
+}
+variable "db_username" {
+  type    = string
+  default = "admin"
+}
+variable "api_key" {
+  type      = string
+  sensitive = true
+  default   = "sk-abc123"
+}
 
 resource "local_file" "db_config" {
   filename = "/tmp/db-config.txt"
   content  = "username=${var.db_username}\npassword=${var.db_password}\n"
 }
 
-output "db_password_check" { value = var.db_password; sensitive = true }
-output "db_username"       { value = var.db_username }
-output "password_length"   { value = length(nonsensitive(var.db_password)) }
+output "db_password_check" {
+  value     = var.db_password
+  sensitive = true
+}
+output "db_username"     { value = var.db_username }
+output "password_length" { value = length(nonsensitive(var.db_password)) }
 EOF
 
 terraform init

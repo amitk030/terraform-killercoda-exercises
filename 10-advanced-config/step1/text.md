@@ -89,8 +89,14 @@ terraform {
     local = { source = "hashicorp/local", version = "~> 2.0" }
   }
 }
-variable "config_dir"    { type = string; default = "/tmp/configs" }
-variable "max_file_size" { type = number; default = 500 }
+variable "config_dir" {
+  type    = string
+  default = "/tmp/configs"
+}
+variable "max_file_size" {
+  type    = number
+  default = 500
+}
 
 resource "local_file" "app_config" {
   filename = "${var.config_dir}/app.conf"
