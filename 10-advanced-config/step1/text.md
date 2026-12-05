@@ -45,8 +45,8 @@ resource "local_file" "app_config" {
     }
 
     postcondition {
-      condition     = fileexists(self.filename)
-      error_message = "Config file was not created at the expected path: ${self.filename}"
+      condition     = length(self.content) > 0
+      error_message = "Config file content must not be empty after creation."
     }
   }
 }
@@ -75,7 +75,7 @@ terraform plan -var="max_file_size=50"
   - Can reference other resources and variables
 - **`postcondition`**: evaluated AFTER the resource action completes
   - `self` refers to the actual created resource attributes
-  - Useful to verify the resource was created as expected
+  - Use `self.attribute` checks (e.g. `length(self.content) > 0`) — avoid `fileexists()` here because Terraform evaluates it during the plan phase before the file is written
 
 <details><summary>Solution</summary>
 <p>
@@ -107,8 +107,8 @@ resource "local_file" "app_config" {
       error_message = "max_file_size must be at least 100 bytes."
     }
     postcondition {
-      condition     = fileexists(self.filename)
-      error_message = "Config file not created at ${self.filename}"
+      condition     = length(self.content) > 0
+      error_message = "Config file content must not be empty after creation."
     }
   }
 }
