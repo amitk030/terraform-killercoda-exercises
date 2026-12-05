@@ -1,6 +1,6 @@
 {
   "title": "IaC Concepts and Terraform Basics",
-  "description": "Understand Infrastructure as Code principles and take your first steps with Terraform using the local provider — no cloud credentials required.",
+  "description": "Learn IaC principles and write your first Terraform config using the local provider. No cloud credentials needed.",
   "details": {
     "intro": {
       "text": "start.md"

@@ -1,6 +1,6 @@
 {
   "title": "Terraform Providers",
-  "description": "Learn how to install and version Terraform providers, inspect the dependency lock file, and use multiple providers in a single configuration.",
+  "description": "Install, version, and configure Terraform providers. Explore the dependency lock file and multi-provider setups.",
   "details": {
     "intro": {
       "text": "start.md"

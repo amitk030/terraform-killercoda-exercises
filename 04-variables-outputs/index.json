@@ -1,6 +1,6 @@
 {
   "title": "Variables and Outputs",
-  "description": "Learn to parameterize Terraform configurations with input variables (primitive and complex types) and expose results with output values.",
+  "description": "Define input variables and output values to parameterize and expose Terraform configuration results.",
   "details": {
     "intro": {
       "text": "start.md"

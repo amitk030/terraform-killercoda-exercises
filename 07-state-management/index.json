@@ -1,6 +1,6 @@
 {
   "title": "Terraform State Management",
-  "description": "Understand how Terraform tracks state, use the state CLI to inspect and manipulate resources, and configure local backends with state locking.",
+  "description": "Inspect and manipulate Terraform state with the CLI and configure local backends with locking.",
   "details": {
     "intro": {
       "text": "start.md"

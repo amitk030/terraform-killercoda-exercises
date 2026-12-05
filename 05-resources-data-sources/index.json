@@ -1,6 +1,6 @@
 {
   "title": "Resources and Data Sources",
-  "description": "Understand resource blocks, data source blocks, cross-resource references, and how to define implicit and explicit resource dependencies.",
+  "description": "Work with resource blocks, data sources, cross-resource references, and implicit and explicit dependencies.",
   "details": {
     "intro": {
       "text": "start.md"

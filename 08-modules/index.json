@@ -1,6 +1,6 @@
 {
   "title": "Terraform Modules",
-  "description": "Create reusable local modules, understand variable scope, use modules in configurations, and learn about module versioning.",
+  "description": "Build reusable local modules, pass variables across module boundaries, and apply modules with for_each.",
   "details": {
     "intro": {
       "text": "start.md"

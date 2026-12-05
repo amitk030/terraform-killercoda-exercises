@@ -1,6 +1,6 @@
 {
   "title": "Advanced Configuration: Conditions, Sensitive Data, and Logging",
-  "description": "Use custom validation conditions and check blocks, handle sensitive variables, and enable verbose logging for debugging Terraform.",
+  "description": "Add lifecycle validations, manage sensitive variables, and use TF_LOG for debugging Terraform configs.",
   "details": {
     "intro": {
       "text": "start.md"
