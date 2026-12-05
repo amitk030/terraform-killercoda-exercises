@@ -54,6 +54,7 @@ cd /root/tf-modules
 
 # Keep the old outputs.tf but overwrite main.tf with the for_each version
 # (Remove the old module blocks and outputs first)
+terraform init
 terraform apply -auto-approve
 
 # All three environment configs
@@ -107,6 +108,7 @@ output "all_config_paths" {
 EOF
 
 cd /root/tf-modules
+terraform init
 terraform apply -auto-approve
 terraform state list | grep module.env_configs
 terraform output all_config_paths
