@@ -90,10 +90,19 @@ find /root/tf-modules/modules -type f
 mkdir -p /root/tf-modules/modules/file-generator
 
 cat > /root/tf-modules/modules/file-generator/variables.tf << 'EOF'
-variable "filename"        { type = string }
-variable "content"         { type = string }
-variable "file_permission" { type = string; default = "0644" }
-variable "label"           { type = string }
+variable "filename" {
+  type = string
+}
+variable "content" {
+  type = string
+}
+variable "file_permission" {
+  type    = string
+  default = "0644"
+}
+variable "label" {
+  type = string
+}
 EOF
 
 cat > /root/tf-modules/modules/file-generator/main.tf << 'EOF'
